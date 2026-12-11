@@ -182,7 +182,8 @@ a {
 /* Buttons */
 button, 
 input[type="submit"], 
-input[type="button"] {
+input[type="button"],
+input[type="reset"] {
   font-family: inherit;
   font-size: 1rem;
   font-weight: var(--font-weight-medium);
@@ -205,7 +206,8 @@ input[type="button"] {
     outline: none;
     box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.4);
   }
-  &:disabled {
+  /* .loading si drží farbu varianty, aj keď je zároveň disabled */
+  &:disabled:not(.loading) {
     background: var(--quaternary-gray);
     color: var(--label-tertiary);
     cursor: not-allowed;
@@ -229,9 +231,12 @@ input[type="button"] {
     &:hover { background: rgba(0, 122, 255, 0.1); }
   }
 
+  /* Blokuje len myš/dotyk. Klávesnicu CSS zablokovať nevie – pridaj
+     atribút disabled (a aria-busy="true"), viď README. */
   &.loading {
     color: transparent;
     pointer-events: none;
+    cursor: progress;
     position: relative;
 
     &::after {
@@ -246,6 +251,12 @@ input[type="button"] {
       border-top-color: white;
       border-radius: 50%;
       animation: cupertino-spin 0.7s linear infinite;
+    }
+
+    /* Biely spinner by na priehľadnom outline tlačidle nebol vidieť */
+    &.outline::after {
+      border-color: rgba(0, 122, 255, 0.3);
+      border-top-color: var(--primary-blue);
     }
   }
 }
@@ -274,7 +285,9 @@ label {
   }
 }
 
-input:not([type="checkbox"]):not([type="radio"]),
+/* Len textové polia – range, tlačidlá, checkbox/radio a pod. majú vlastné
+   štýly a tento blok (padding, border, min-height, appearance) by ich rozbil */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"], [type="reset"], [type="image"], [type="color"], [type="file"], [type="hidden"]),
 textarea,
 select {
   font-family: inherit;

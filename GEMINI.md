@@ -39,5 +39,5 @@ The following HTML elements and classes have been styled to enhance the Apple-in
 *   **Progress Bar (`<progress>`):** Given an Apple-like appearance with custom styling for the progress bar and its value.
 *   **Keyboard Shortcuts (`<kbd>`):** Styled to visually represent keyboard keys, similar to Apple's documentation.
 *   **Badges and Tags (`<mark>`):** Styled to function as small, highlighted badges or tags.
-*   **Loading Button (`.loading` class):** Adds a visual loading spinner animation to buttons when the `.loading` class is applied.
+*   **Loading Button (`.loading` class):** Adds a visual loading spinner animation to buttons when the `.loading` class is applied. It blocks only pointer input; pair it with `disabled` and `aria-busy="true"` to block keyboard and announce the busy state.
 *   **Unordered Lists (`<ul>`):** The styling for unordered lists has been adjusted to ensure custom bullet points are correctly positioned and do not overlap with the text.

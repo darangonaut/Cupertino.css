@@ -93,10 +93,18 @@ A plain range input gets an iOS-style track and thumb automatically.
 ```
 
 ### 6. Loading Button
-Add the `loading` class to a button to show a spinner and disable interaction.
+Add the `loading` class to a button to show a spinner. The class only blocks mouse/touch input (`pointer-events: none`) — CSS cannot stop keyboard focus or <kbd>Enter</kbd>/<kbd>Space</kbd>, so also set `disabled` (blocks clicks, keyboard and form submission) and `aria-busy="true"` (tells assistive tech the action is in progress). The button keeps its normal color while loading, even when disabled.
 
 ```html
-<button class="loading">Saving…</button>
+<button class="loading" disabled aria-busy="true">Saving…</button>
+```
+
+Remove all three when the action finishes:
+
+```js
+btn.classList.remove('loading');
+btn.disabled = false;
+btn.removeAttribute('aria-busy');
 ```
 
 Other styled elements work out of the box with semantic markup: `<table>`, `<blockquote>`, `<details>`/`<summary>` (accordion), `<mark>` (badge), `<kbd>`, `<progress>`, and a `.pagination` container.
