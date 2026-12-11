@@ -109,6 +109,23 @@ btn.removeAttribute('aria-busy');
 
 Other styled elements work out of the box with semantic markup: `<table>`, `<blockquote>`, `<details>`/`<summary>` (accordion), `<mark>` (badge), `<kbd>`, `<progress>`, and a `.pagination` container.
 
+### 7. Pagination
+Wrap links in a `.pagination` container. Mark the current page with `.current`, an unavailable link with `.disabled` (use a `<span>` so it can't be focused) and an ellipsis with `.dots`.
+
+```html
+<div class="pagination" role="navigation" aria-label="Pagination">
+  <span class="disabled">‹</span>
+  <a href="?page=1" class="current" aria-current="page">1</a>
+  <a href="?page=2">2</a>
+  <span class="dots">…</span>
+  <a href="?page=9">9</a>
+  <a href="?page=2" aria-label="Next page">›</a>
+</div>
+```
+
+### 8. Utility Classes
+A handful of optional helpers: `.text-center`, `.text-right`, `.text-muted`, `.text-success`, `.text-danger`.
+
 ## Standard HTML Example
 
 ```html
@@ -134,7 +151,7 @@ Other styled elements work out of the box with semantic markup: `<table>`, `<blo
 
 ## Browser Support
 
-Cupertino.css ships as a single file with no build step and uses modern CSS — native nesting (`&`), `:has()`, `color-mix()`, and `@supports`. It targets evergreen browsers (Chrome/Edge 120+, Safari 17+, Firefox 121+). On older engines styling degrades gracefully to readable defaults.
+Cupertino.css ships as a single file with no build step and uses modern CSS — native nesting (`&`), `:has()`, `color-mix()`, and `@supports`. It targets evergreen browsers (Chrome/Edge 120+, Safari 17.2+, Firefox 121+). On older engines styling degrades gracefully to readable defaults.
 
 ## Contributing
 
