@@ -25,7 +25,7 @@ The easiest way to use Cupertino.css is to include it via jsDelivr CDN. Just add
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/darangonaut/Cupertino.css/cupertino.css">
 
 <!-- Or use a specific version (recommended) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/darangonaut/Cupertino.css@v1.0.2/cupertino.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/darangonaut/Cupertino.css@v1.0.3/cupertino.css">
 ```
 
 ### 2. Manual Installation
