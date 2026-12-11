@@ -93,21 +93,33 @@ A plain range input gets an iOS-style track and thumb automatically.
 ```
 
 ### 6. Loading Button
-Add the `loading` class to a button to show a spinner. The class only blocks mouse/touch input (`pointer-events: none`) — CSS cannot stop keyboard focus or <kbd>Enter</kbd>/<kbd>Space</kbd>, so also set `disabled` (blocks clicks, keyboard and form submission) and `aria-busy="true"` (tells assistive tech the action is in progress). The button keeps its normal color while loading, even when disabled.
+Add the `loading` class to a button to show a spinner.
+
+> **Required:** always use `.loading` together with `disabled` and `aria-busy="true"`. The class alone only blocks mouse/touch input (`pointer-events: none`) — CSS cannot stop keyboard focus or <kbd>Enter</kbd>/<kbd>Space</kbd>, so a button with just `.loading` can still be activated (and a form submitted again) from the keyboard. `disabled` blocks clicks, keyboard and form submission; `aria-busy="true"` tells assistive tech the action is in progress.
+
+The button keeps its normal color while loading, even when disabled.
 
 ```html
 <button class="loading" disabled aria-busy="true">Saving…</button>
 ```
 
-Remove all three when the action finishes:
+Set and remove all three together:
 
 ```js
+// start
+btn.classList.add('loading');
+btn.disabled = true;
+btn.setAttribute('aria-busy', 'true');
+
+// finished
 btn.classList.remove('loading');
 btn.disabled = false;
 btn.removeAttribute('aria-busy');
 ```
 
 Other styled elements work out of the box with semantic markup: `<table>`, `<blockquote>`, `<details>`/`<summary>` (accordion), `<mark>` (badge), `<kbd>`, `<progress>`, and a `.pagination` container.
+
+**Form fields:** text-like inputs (`text`, `email`, `password`, `search`, `tel`, `url`, `number`…), `<textarea>` and `<select>` get the rounded field style at full width. Date and time inputs (`date`, `time`, `datetime-local`, `month`, `week`) get the same field style at their natural width. `type="image"`, `color` and `file` inputs intentionally keep the browser's default look — an image submit button is an image, not a text field, so style it yourself if needed.
 
 ### 7. Pagination
 Wrap links in a `.pagination` container. Mark the current page with `.current`, an unavailable link with `.disabled` (use a `<span>` so it can't be focused) and an ellipsis with `.dots`.

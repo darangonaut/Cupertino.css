@@ -252,8 +252,8 @@ input[type="reset"] {
     &:hover { background: rgba(0, 122, 255, 0.08); }
   }
 
-  /* Blokuje len myš/dotyk. Klávesnicu CSS zablokovať nevie – pridaj
-     atribút disabled (a aria-busy="true"), viď README. */
+  /* Blokuje len myš/dotyk. Klávesnicu CSS zablokovať nevie – atribúty
+     disabled a aria-busy="true" sú s .loading POVINNÉ, viď README. */
   &.loading {
     color: transparent;
     pointer-events: none;
@@ -328,6 +328,22 @@ select {
     border-color: var(--primary-blue);
     box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
   }
+}
+
+/* Dátum a čas: rovnaký rámik ako textové pole, ale bez roztiahnutia na 100 %
+   šírky – hodnota je krátka a ikona kalendára by odbehla na druhý koniec.
+   Blokové zobrazenie drží pole na vlastnom riadku pod labelom ako ostatné. */
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]) {
+  display: block;
+  width: auto;
+  max-width: 100%;
+
+  /* iOS Safari pri appearance: none centruje hodnotu a prázdne pole zbalí */
+  &::-webkit-date-and-time-value {
+    text-align: start;
+    min-height: 1.5em;
+  }
+  &::-webkit-calendar-picker-indicator { cursor: pointer; }
 }
 
 select {
